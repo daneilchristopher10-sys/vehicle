@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Digital Vehicle Registration — secure online registration portal" />
+  <title>Digital Vehicle Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">◆</span>
+      <div>
+        <h1>DVReg</h1>
+        <p class="tagline">Digital Vehicle Registration</p>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#register">Register</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="register" class="main-content">
+    <section class="hero">
+      <h2 class="hero-title">Register your vehicle online</h2>
+      <p class="hero-sub">Complete a guided application in minutes. Your data is validated locally in this demo.</p>
+    </section>
+
+    <section class="card-shell" aria-labelledby="form-title">
+      <div class="progress-wrap">
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Registration progress" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <ol class="steps" id="stepLabels">
+          <li class="step active" data-step="1"><span>Vehicle</span></li>
+          <li class="step" data-step="2"><span>Owner</span></li>
+          <li class="step" data-step="3"><span>Documents</span></li>
+          <li class="step" data-step="4"><span>Review</span></li>
+        </ol>
+      </div>
+
+      <form id="regForm" class="reg-form" novalidate>
+        <h3 id="form-title" class="form-title">Vehicle details</h3>
+
+        <div class="panel active" data-panel="1">
+          <div class="field-row">
+            <label for="vin">VIN <abbr title="Vehicle Identification Number">(17 chars)</abbr></label>
+            <input type="text" id="vin" name="vin" maxlength="17" autocomplete="off" placeholder="e.g. 1HGBH41JXMN109186" />
+            <span class="hint" id="vinHint"></span>
+          </div>
+          <div class="field-row two-col">
+            <div>
+              <label for="make">Make</label>
+              <input type="text" id="make" name="make" placeholder="Manufacturer" />
+            </div>
+            <div>
+              <label for="model">Model</label>
+              <input type="text" id="model" name="model" placeholder="Model name" />
+            </div>
+          </div>
+          <div class="field-row two-col">
+            <div>
+              <label for="year">Year</label>
+              <input type="number" id="year" name="year" min="1980" max="2030" placeholder="2024" />
+            </div>
+            <div>
+              <label for="color">Color</label>
+              <input type="text" id="color" name="color" placeholder="Exterior color" />
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="plate">Desired plate / current plate</label>
+            <input type="text" id="plate" name="plate" placeholder="Optional" />
+          </div>
+        </div>
+
+        <div class="panel" data-panel="2">
+          <div class="field-row two-col">
+            <div>
+              <label for="firstName">First name</label>
+              <input type="text" id="firstName" name="firstName" autocomplete="given-name" />
+            </div>
+            <div>
+              <label for="lastName">Last name</label>
+              <input type="text" id="lastName" name="lastName" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="field-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="field-row">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+1 555 000 0000" />
+          </div>
+          <div class="field-row">
+            <label for="address">Street address</label>
+            <input type="text" id="address" name="address" autocomplete="street-address" />
+          </div>
+          <div class="field-row three-col">
+            <div>
+              <label for="city">City</label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" />
+            </div>
+            <div>
+              <label for="state">State / Region</label>
+              <input type="text" id="state" name="state" autocomplete="address-level1" />
+            </div>
+            <div>
+              <label for="zip">Postal code</label>
+              <input type="text" id="zip" name="zip" autocomplete="postal-code" />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="3">
+          <div class="field-row">
+            <label for="insurance">Insurance policy number</label>
+            <input type="text" id="insurance" name="insurance" placeholder="Policy reference" />
+          </div>
+          <div class="field-row">
+            <label for="titleDoc">Title document reference</label>
+            <input type="text" id="titleDoc" name="titleDoc" placeholder="Title or lien reference" />
+          </div>
+          <div class="field-row checkbox-row">
+            <input type="checkbox" id="declaration" name="declaration" />
+            <label for="declaration">I declare that the information provided is accurate to the best of my knowledge.</label>
+          </div>
+          <div class="field-row checkbox-row">
+            <input type="checkbox" id="terms" name="terms" />
+            <label for="terms">I agree to the terms of this digital registration demo.</label>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="4">
+          <div class="summary" id="summaryBox">
+            <p class="summary-placeholder">Complete previous steps to see your summary.</p>
+          </div>
+          <div class="field-row">
+            <label for="signature">Electronic signature (type full name)</label>
+            <input type="text" id="signature" name="signature" placeholder="Type your full legal name" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="btnPrev" disabled>Back</button>
+          <button type="button" class="btn btn-primary" id="btnNext">Continue</button>
+          <button type="submit" class="btn btn-primary hidden" id="btnSubmit">Submit registration</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="requirements" class="info-section">
+      <h3>What you need</h3>
+      <ul class="info-list">
+        <li>Valid VIN and vehicle details</li>
+        <li>Proof of identity and address (in a production system)</li>
+        <li>Insurance and title references</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="info-section contact">
+      <h3>Support</h3>
+      <p>Demo portal — no data is sent to a server. For production use, connect this form to your backend API.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="yearFoot"></span> DVReg Demo. Educational / demonstration project.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
